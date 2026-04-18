@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Codebase Service</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Codebase Service</h1>
+            <p class="subtitle">Chat with your GitHub repository using RAG</p>
+        </header>
+
+        <!-- Landing View -->
+        <main id="landing-view" class="view glass active">
+            <div class="input-card">
+                <h2>Load a Repository</h2>
+                <p>Enter the URL of the GitHub repository you want to analyze.</p>
+                <div class="form-group">
+                    <input type="text" id="repo-url" placeholder="https://github.com/username/repo" value="https://github.com/Thanishalva/travelease">
+                    <button id="load-btn" class="btn-primary">Analyze Repository</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading View -->
+        <main id="loading-view" class="view">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <div class="loading-text">REPO IS BEING LOADED PLEASE WAIT</div>
+                <p class="subtitle" style="margin-top: 1rem;">Cloning, chunking, and embedding the codebase...</p>
+            </div>
+        </main>
+
+        <!-- Query View -->
+        <main id="query-view" class="view glass">
+            <div id="chat-history" class="chat-history">
+                <!-- Messages will appear here -->
+            </div>
+            <div class="query-input-area">
+                <input type="text" id="query-input" placeholder="Ask a question about the code...">
+                <button id="send-btn" class="btn-primary" style="margin-top: 0;">Send</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
